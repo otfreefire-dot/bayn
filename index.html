@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>بين الصلوات</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="تطبيق إسلامي: القرآن بصوت القراء وتفاسيره، والأذكار والأدعية، والحديث، ورمضان، وحديقة تكبر مع وردك. صدقة جارية.">
+<meta property="og:title" content="بين الصلوات"><meta property="og:description" content="القرآن والأذكار والأدعية والحديث، وحديقة تكبر مع وردك اليومي"><meta property="og:image" content="icons/512.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بين الصلوات"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0f2b24">
+<style>
+@font-face{font-family:"Mushaf";src:url(fonts/quran.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Title";src:url(fonts/title.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200B-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Amiri";src:url(fonts/amiri-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200B-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Amiri";src:url(fonts/amiril-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F}
+@font-face{font-family:"Alexandria";src:url(fonts/alex-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200B-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Alexandria";src:url(fonts/alexl-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F}
+@font-face{font-family:"Amiri";src:url(fonts/amiril-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F}
+@font-face{font-family:"Alexandria";src:url(fonts/alex-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200B-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Alexandria";src:url(fonts/alexl-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F}
+:root{color-scheme:dark;--bg:#0f2b24;--card:#184036;--line:#fff6df26;--ink:#fff6df;--mut:#c3d2c4;--gold:#ffcf5c;--goldink:#ffcf5c;--on:#2b2107;--fs:22px;--n:1;--s1:#070d28;--s2:#1b2a5c}
+:root[data-mode=day]{color-scheme:light;--bg:#fbf4e1;--card:#fffdf6;--line:#1b4a3c2b;--ink:#17352c;--mut:#4d665b;--goldink:#8a5a00}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3,b,.main,.out,.rows b{font-family:Title,Amiri,serif;font-weight:700}h2{font-size:27px;line-height:1.5}h3{font-size:23px}.main,.out{font-size:18px;line-height:1.6}.rows b{font-size:18px;line-height:1.7}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.quran{font-family:Mushaf,"Amiri Quran",serif;font-size:calc(var(--fs)*1.3);line-height:2.1}
+.text{font-family:Amiri,serif;font-size:var(--fs);line-height:1.95;white-space:pre-line;overflow-wrap:anywhere}
+.src{font-size:13px;color:var(--mut)}[hidden]{display:none!important}
+#view{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;outline:0}
+.w{max-width:720px;margin:auto;padding:16px 18px 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#bar{display:flex;align-items:center;gap:6px;padding:6px 10px;min-height:56px;border-bottom:1px solid var(--line)}
+#bar h1{font-size:22px;line-height:1.3;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar button{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:14px}
+#nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+#nav a{display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:13px;text-decoration:none;color:var(--mut)}
+#nav a[aria-current]{color:var(--goldink);font-weight:700}#nav svg,#bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.main{background:var(--gold);color:var(--on);border-radius:16px;min-height:52px;padding:8px 24px;text-decoration:none;text-align:center}
+.out{border:1.5px solid var(--line);border-radius:16px;min-height:48px;padding:9px 18px;text-align:center}
+.card{background:var(--card);border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+.rows{display:grid}.rows>a,.rows>button{display:flex;align-items:center;gap:12px;padding:13px 2px;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none;width:100%}
+.rows b{display:block}.rows small{font-size:13px;color:var(--mut)}.rows>*>span:first-child:not(.num){flex:1}
+.num{flex:none;min-width:38px;height:38px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:14px;padding:0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips>*{border:1.5px solid var(--line);border-radius:99px;padding:7px 15px;min-height:44px;font-size:15px;text-decoration:none;display:inline-grid;place-items:center}
+.chips [aria-pressed=true]{background:var(--gold);color:var(--on);border-color:var(--gold)}
+input[type=search],input[type=text],input[type=number],textarea,select{width:100%;min-height:50px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:10px 16px;font-size:16px}
+mark{background:#ffcf5c66;color:inherit;border-radius:5px}
+.load{padding:40px 10px;text-align:center;color:var(--mut)}.load progress{width:180px;accent-color:var(--gold);display:block;margin:12px auto}
+.gr{display:flex;flex-wrap:wrap;gap:6px}.gr span{font-size:13px;border-radius:9px;padding:2px 9px;background:#2f907833}.gr .bad{background:#d8543c33}
+.act{display:flex;gap:4px;flex-wrap:wrap}.act button{min-height:44px;padding:6px 12px;font-size:14px;color:var(--mut);border-radius:12px}.act .on{color:var(--goldink);font-weight:700}
+#sheet{position:fixed;inset:0;z-index:9;background:#0009;display:flex;align-items:flex-end;justify-content:center}
+#sheet>div{background:var(--bg);width:100%;max-width:720px;max-height:82%;overflow:auto;border-radius:26px 26px 0 0;padding:14px 18px 30px;display:grid;gap:12px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#0a231f;color:#fff6df;padding:10px 20px;border-radius:14px;z-index:12;max-width:88%;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header id="bar" hidden><button id="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h1 id="ttl"></h1><button id="bset" aria-label="حجم الخط والمظهر"><svg viewBox="0 0 24 24"><path d="M3 19L8.500 5L14 19M5 14.500h7M15 19l3-8l3 8M16 16.500h4"/></svg></button></header>
+<main id="view" tabindex="-1"><p class="load">جارٍ فتح التطبيق…</p></main>
+<nav id="nav" aria-label="الأقسام الرئيسية"></nav>
+<div id="toast" role="status" hidden></div>
+<script>self.SITE=1</script><script src="core.js"></script><script src="home.js"></script><script src="library.js"></script><script src="special.js"></script><script src="art.js"></script><script src="mirath.js"></script><script src="extra.js"></script><script src="ramadan.js"></script><script src="front.js"></script><script src="garden.js"></script><script src="audio.js"></script><script src="start.js"></script><script src="site.js"></script>
+</body></html>
