@@ -1,0 +1,11 @@
+name: probe
+on: {push: {branches: [ios], paths: [.github/workflows/probe.yml]}}
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          p(){ for f in 001001 002286 112004 114006; do printf "%s=%s " $f "$(curl -sIL -o /dev/null -w '%{http_code}/%{size_download}/%header{content-length}' "$1/$f.mp3")"; done; }
+          for h in mirrors.quranicaudio.com/everyayah; do for d in MaherAlMuaiqly128kbps Hudhaify_128kbps Muhammad_Ayyoub_128kbps khalid_almuhanna Khaalid_Abdullaah_al-Qahtaanee_192kbps Ghamadi_40kbps; do echo "::notice::$h/$d $(p https://$h/$d)"; done; done
+          for d in khaalid_al-muhanna khalid_almohana khalid_almuhanna khalid_al_muhanna maher_256 huthayfi muhammad_ayyoob_hq; do echo "::notice::download/$d $(curl -sIL -o /dev/null -w '%{http_code}' https://download.quranicaudio.com/quran/$d/112.mp3)"; done
