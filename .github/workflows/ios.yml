@@ -4,7 +4,7 @@ permissions: {contents: write}
 concurrency: {group: ios, cancel-in-progress: true}
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
