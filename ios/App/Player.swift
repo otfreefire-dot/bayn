@@ -165,7 +165,7 @@ final class Player: NSObject {
     private func finish() {
         run += 1; on = false; q.removeAllItems()
         say(["end": true])
-        job?.a = job?.s == 1 || job?.s == 9 ? 1 : 0
+        if let j = job { job?.a = j.s == 1 || j.s == 9 ? 1 : 0 }
         show()
     }
     private func fail() {
