@@ -1,0 +1,65 @@
+name: Bayn
+options:
+  bundleIdPrefix: app.bayn
+  deploymentTarget: {iOS: "16.0"}
+  developmentLanguage: ar
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+targets:
+  Bayn:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - {path: web, type: folder, buildPhase: resources}
+    dependencies: [{target: BaynWidget}]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.bayn
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: App/Bayn.entitlements
+      properties: {com.apple.security.application-groups: [group.app.bayn]}
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: بين الصلوات
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [ar]
+        UILaunchScreen: {UIColorName: Night}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - {UISceneConfigurationName: Default, UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate}
+        ITSAppUsesNonExemptEncryption: false
+        LSRequiresIPhoneOS: true
+  BaynWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings:
+      base: {PRODUCT_BUNDLE_IDENTIFIER: app.bayn.widget}
+    entitlements:
+      path: Widget/BaynWidget.entitlements
+      properties: {com.apple.security.application-groups: [group.app.bayn]}
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: مواقيت الصلاة
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [ar]
+        NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}
+schemes:
+  Bayn:
+    build: {targets: {Bayn: all}}
