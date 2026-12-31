@@ -38,7 +38,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKNavigationDelegate
     private static let bridge = """
     (()=>{const p=(k,v)=>webkit.messageHandlers.bayn.postMessage({k,v});
     self.AppBar={set:n=>p('bar',!!n)};self.AppPlay={post:s=>p('play',s)};
-    self.AppAlerts={st:0,state(){return this.st},plan:s=>p('plan',s),widget:s=>p('widget',s),ask:()=>p('ask',0)}})();
+    self.AppAlerts={st:2,state(){return this.st},plan:s=>p('plan',s),widget:s=>p('widget',s),ask:()=>p('ask',0)}})();
     """
 
     override func loadView() {
@@ -72,7 +72,7 @@ final class Page: UIViewController, WKScriptMessageHandler, WKNavigationDelegate
 
     /// Back at the front: the permission may have changed, and the page may have slept through some ayahs.
     func back() {
-        Alerts.allowed { ok in self.run("if(self.AppAlerts){AppAlerts.st=\(ok ? 3 : 0);self.alertsBack&&alertsBack()}") }
+        Alerts.allowed { ok in self.run("if(self.AppAlerts){AppAlerts.st=\(ok ? 3 : 2);self.alertsBack&&alertsBack()}") }
         player.tell()
     }
 
