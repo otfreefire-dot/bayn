@@ -6,6 +6,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          p(){ for f in 001001 002286 112004 114006; do printf "%s=%s " $f "$(curl -sIL -o /dev/null -w '%{http_code}/%{size_download}/%header{content-length}' "$1/$f.mp3")"; done; }
-          for h in mirrors.quranicaudio.com/everyayah; do for d in MaherAlMuaiqly128kbps Hudhaify_128kbps Muhammad_Ayyoub_128kbps khalid_almuhanna Khaalid_Abdullaah_al-Qahtaanee_192kbps Ghamadi_40kbps; do echo "::notice::$h/$d $(p https://$h/$d)"; done; done
-          for d in khaalid_al-muhanna khalid_almohana khalid_almuhanna khalid_al_muhanna maher_256 huthayfi muhammad_ayyoob_hq; do echo "::notice::download/$d $(curl -sIL -o /dev/null -w '%{http_code}' https://download.quranicaudio.com/quran/$d/112.mp3)"; done
+          c(){ curl -sIL -o /dev/null -w '%{http_code}/%header{content-length}' "https://$1"; }
+          for d in Maher_AlMuaiqly_64kbps MaherAlMuaiqly_128kbps Maher_AlMuaiqly_128kbps MaherAlMuaiqly_64kbps; do echo "::notice::ayah $d $(c mirrors.quranicaudio.com/everyayah/$d/001001.mp3) $(c mirrors.quranicaudio.com/everyayah/$d/002286.mp3) $(c mirrors.quranicaudio.com/everyayah/$d/114006.mp3)"; done
+          for d in maher_256 maher_almu3aiqly/year1440; do echo "::notice::surah $d $(c download.quranicaudio.com/quran/$d/001.mp3) $(c download.quranicaudio.com/quran/$d/002.mp3) $(c download.quranicaudio.com/quran/$d/112.mp3)"; done
+          cat > w.py <<'P'
+          import urllib.request as u,concurrent.futures as f
+          N=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]
+          def g(a):
+              for _ in range(3):
+                  try:
+                      with u.urlopen(u.Request('https://mirrors.quranicaudio.com/everyayah/'+a,method='HEAD'),timeout=20) as r:
+                          if int(r.headers.get('content-length') or 0)>1500:return
+                  except Exception as e:x=e
+              return a
+          for d in['Hudhaify_128kbps','Muhammad_Ayyoub_128kbps','Husary_64kbps']:
+              L=[f'{d}/{s+1:03}{a:03}.mp3' for s,n in enumerate(N) for a in range(1,n+1)]
+              with f.ThreadPoolExecutor(12) as p:B=[x for x in p.map(g,L) if x]
+              print(f'::notice::{d} {len(L)} files, missing {len(B)} {B[:8]}')
+          P
+          python3 w.py
