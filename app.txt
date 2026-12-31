@@ -1,0 +1,40 @@
+2026-12-31 19:41:06.380 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Task <6A6B545B-08B3-4578-A7CE-75A7548E4FEF>.<1> done using Connection 2
+2026-12-31 19:41:06.380 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Task <6A6B545B-08B3-4578-A7CE-75A7548E4FEF>.<1> response ended
+2026-12-31 19:41:06.381 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Task <6A6B545B-08B3-4578-A7CE-75A7548E4FEF>.<1> finished successfully
+2026-12-31 19:41:06.383 Df Bayn[8682:7ba8] [com.apple.CFNetwork:Default] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> resuming, timeouts(300.0, 604800.0) qos(0x0) voucher((null)) activity(FF2273EE-71B2-4EA2-8B1A-04B0E64CA4A3)
+2026-12-31 19:41:06.383 Df Bayn[8682:7ba8] [com.apple.coremedia:] <<< CFByteFlume >>> fbf_CreateHTTPRequest: [0x101420fb0] request <0x6000026030c0> flumeRequestID:0 httpRequestID:2 httpRequest:0x101728000 opened with offset: 0, bytes: 776665, persistentHTTPRequest: 1, error: 0
+2026-12-31 19:41:06.383 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Connection 3: enabling TLS
+2026-12-31 19:41:06.383 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Connection 3: starting, TC(0x1f4)
+2026-12-31 19:41:06.384 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> setting up Connection 3
+2026-12-31 19:41:06.513 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Connection 3: asked to evaluate TLS Trust
+2026-12-31 19:41:06.513 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> auth completion disp=1 cred=0x0
+2026-12-31 19:41:06.515 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] System Trust Evaluation yielded status(0)
+2026-12-31 19:41:06.517 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Connection 3: TLS Trust result 0
+2026-12-31 19:41:06.518 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Connection 3: connected successfully
+2026-12-31 19:41:06.518 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Connection 3: TLS handshake complete
+2026-12-31 19:41:06.518 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Connection 3: ready C(N) E(N)
+2026-12-31 19:41:06.518 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> now using Connection 3
+2026-12-31 19:41:06.518 Df Bayn[8682:7aea] [com.apple.CFNetwork:Default] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> sent request, body N 0
+2026-12-31 19:41:06.582 Df Bayn[8682:7af0] [com.apple.CFNetwork:Default] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> received response, status 206 content K
+2026-12-31 19:41:06.663 Df Bayn[8682:7ae9] [com.apple.CFNetwork:Summary] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> summary for task failure {transaction_duration_ms=280, response_status=206, connection=3, protocol="h2", domain_lookup_duration_ms=1, connect_duration_ms=133, secure_connection_duration_ms=69, private_relay=false, request_start_ms=135, request_duration_ms=0, response_start_ms=198, response_duration_ms=0, request_bytes=214, request_throughput_kbps=30044, response_bytes=17042, response_throughput_kbps=0, cache_hit=false}
+2026-12-31 19:41:06.670 Df Bayn[8682:7af2] [com.apple.CFNetwork:Default] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> done using Connection 3
+2026-12-31 19:41:06.670 Df Bayn[8682:7ae9] [com.apple.CFNetwork:Default] Task <5B866E52-66AB-44A2-9DDC-B3F11E989C58>.<2> finished with error [-999] Error Domain=NSURLErrorDomain Code=-999 UserInfo={NSErrorFailingURLStringKey=<private>, NSErrorFailingURLKey=<private>, _NSURLErrorRelatedURLSessionTaskErrorKey=<private>, _NSURLErrorFailingURLSessionTaskErrorKey=<private>, NSLocalizedDescription=<private>}
+2026-12-31 19:41:06.677 Df Bayn[8682:7bb2] [com.apple.CFNetwork:Default] Task <47490F26-7ED7-48C8-B3F6-27940151FB28>.<3> resuming, timeouts(300.0, 604800.0) qos(0x0) voucher((null)) activity(DD335718-01B8-457A-B3B4-A33AA9298958)
+2026-12-31 19:41:06.677 Df Bayn[8682:7bb2] [com.apple.coremedia:] <<< CFByteFlume >>> fbf_CreateHTTPRequest: [0x101420fb0] request <0x6000026030c0> flumeRequestID:1 httpRequestID:3 httpRequest:0x101428600 opened with offset: 32750, bytes: 743915, persistentHTTPRequest: 0, error: 0
+2026-12-31 19:41:06.679 Df Bayn[8682:7af0] [com.apple.CFNetwork:Default] Task <47490F26-7ED7-48C8-B3F6-27940151FB28>.<3> now using Connection 3
+2026-12-31 19:41:06.679 Df Bayn[8682:7af0] [com.apple.CFNetwork:Default] Task <47490F26-7ED7-48C8-B3F6-27940151FB28>.<3> sent request, body N 0
+2026-12-31 19:41:06.684 Df Bayn[8682:7af2] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:733   AQMEDevice (0x101625018) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-31 19:41:06.685 Df Bayn[8682:7af0] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x101629990>; running count now 1
+2026-12-31 19:41:06.708 Df Bayn[8682:7af2] [com.apple.CFNetwork:Summary] Task <47490F26-7ED7-48C8-B3F6-27940151FB28>.<3> summary for task failure {transaction_duration_ms=30, response_status=-1, connection=3, reused=1, reused_after_ms=8, request_start_ms=0, request_duration_ms=0, response_start_ms=0, response_duration_ms=0, request_bytes=59, request_throughput_kbps=10730, response_bytes=0, response_throughput_kbps=0, cache_hit=false}
+2026-12-31 19:41:06.708 Df Bayn[8682:7bb2] [com.apple.CFNetwork:Default] Task <6C30F730-9B6F-4F10-A482-5AC487D26EF4>.<4> resuming, timeouts(300.0, 604800.0) qos(0x0) voucher((null)) activity(CBC18060-B13D-4756-8810-89F203D70C6D)
+2026-12-31 19:41:06.708 Df Bayn[8682:7bb2] [com.apple.coremedia:] <<< CFByteFlume >>> fbf_CreateHTTPRequest: [0x101420fb0] request <0x6000026030c0> flumeRequestID:2 httpRequestID:4 httpRequest:0x10162c040 opened with offset: 147456, bytes: 629209, persistentHTTPRequest: 0, error: 0
+2026-12-31 19:41:06.708 Df Bayn[8682:7af0] [com.apple.CFNetwork:Default] Task <47490F26-7ED7-48C8-B3F6-27940151FB28>.<3> done using Connection 3
+2026-12-31 19:41:06.709 Df Bayn[8682:7af2] [com.apple.CFNetwork:Default] Task <47490F26-7ED7-48C8-B3F6-27940151FB28>.<3> finished with error [-999] Error Domain=NSURLErrorDomain Code=-999 UserInfo={NSErrorFailingURLStringKey=<private>, NSErrorFailingURLKey=<private>, _NSURLErrorRelatedURLSessionTaskErrorKey=<private>, _NSURLErrorFailingURLSessionTaskErrorKey=<private>, NSLocalizedDescription=<private>}
+2026-12-31 19:41:06.711 Df Bayn[8682:7ae9] [com.apple.CFNetwork:Default] Task <6C30F730-9B6F-4F10-A482-5AC487D26EF4>.<4> now using Connection 3
+2026-12-31 19:41:06.711 Df Bayn[8682:7ae9] [com.apple.CFNetwork:Default] Task <6C30F730-9B6F-4F10-A482-5AC487D26EF4>.<4> sent request, body N 0
+2026-12-31 19:41:06.831 Df Bayn[8682:7af1] [com.apple.CFNetwork:Default] Task <6C30F730-9B6F-4F10-A482-5AC487D26EF4>.<4> received response, status 206 content K
+2026-12-31 19:41:06.933 Df Bayn[8682:7af0] [com.apple.CFNetwork:Default] Task <6C30F730-9B6F-4F10-A482-5AC487D26EF4>.<4> done using Connection 3
+2026-12-31 19:41:06.933 Df Bayn[8682:7af0] [com.apple.CFNetwork:Default] Task <6C30F730-9B6F-4F10-A482-5AC487D26EF4>.<4> response ended
+2026-12-31 19:41:06.933 Df Bayn[8682:7af0] [com.apple.CFNetwork:Default] Task <6C30F730-9B6F-4F10-A482-5AC487D26EF4>.<4> finished successfully
+2026-12-31 19:41:06.938 Df Bayn[8682:7bbd] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x102030600; Unknown FigPlayer; [8682]; play>; running count now 2
+2026-12-31 19:41:06.958 Df Bayn[8682:7bbe] [com.apple.coreaudio:default] AQSTL aq(0x102030600) start time resolved to: 3677384 ioTS st: 3677384 ht: 244.442565

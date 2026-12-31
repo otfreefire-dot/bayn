@@ -1,0 +1,79 @@
+Xcode 26.6
+Build version 17F113
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest xcodegen (2.49.1)
+[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+✔︎ Bottle xcodegen (2.49.1)
+[34m==>[0m [1mPouring xcodegen--2.49.1.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/xcodegen/2.49.1: 38 files, 10MB
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/bayn/bayn/ios/Bayn.xcodeproj
+verses.quran.foundation/Alafasy/mp3/112001.mp3 200 audio/mpeg 48192
+verses.quran.foundation/Sudais/mp3/112001.mp3 200 audio/mpeg 71690
+verses.quran.foundation/Shuraym/mp3/112001.mp3 200 audio/mpeg 32311
+verses.quran.foundation/Minshawi/Murattal/mp3/112001.mp3 200 audio/mpeg 51537
+verses.quran.foundation/AbdulBaset/Murattal/mp3/112001.mp3 200 audio/mpeg 75987
+verses.quran.com/Alafasy/mp3/112001.mp3 200 audio/mpeg 48192
+mirrors.quranicaudio.com/everyayah/Husary_64kbps/112001.mp3 200 audio/mpeg 47437
+download.quranicaudio.com/quran/yasser_ad-dussary//112.mp3 200 audio/mpeg 191104
+** BUILD SUCCEEDED **
+104M	/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Bayn.app
+/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Bayn.app:
+__preview.dylib
+_CodeSignature
+AppIcon60x60@2x.png
+AppIcon76x76@2x~ipad.png
+asr.caf
+Assets.car
+Bayn
+Bayn.debug.dylib
+dhuhr.caf
+fajr.caf
+Info.plist
+isha.caf
+maghrib.caf
+PkgInfo
+PlugIns
+PrivacyInfo.xcprivacy
+web
+
+/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Bayn.app/PlugIns:
+BaynWidget.appex
+    iPhone 17 Pro Max (FE35E0E6-E9D0-43D9-B622-8DC82794E7D8) (Shutdown) 
+app.bayn: 2918
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3DD37B66-584B-4745-9BC6-7B7F5F2C2046 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/out/warm.png
+app.bayn: 4120
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3DD37B66-584B-4745-9BC6-7B7F5F2C2046 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/out/muaiqly.png
+app.bayn: 5587
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3DD37B66-584B-4745-9BC6-7B7F5F2C2046 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/out/hudhaify.png
+app.bayn: 6818
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3DD37B66-584B-4745-9BC6-7B7F5F2C2046 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/out/ayyoub.png
+app.bayn: 8682
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3DD37B66-584B-4745-9BC6-7B7F5F2C2046 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/out/opts.png
+{
+  "times" => {length = 4196, bytes = 0x7b2263697479223a22d985d983d8a920 ... 20d985225d7d5d7d}
+}
+total 4120
+drwxr-xr-x  11 runner  staff     352 Dec 31 19:41 .
+drwxr-xr-x   7 runner  staff     224 Dec 31 19:38 ..
+-rw-r--r--   1 runner  staff    7594 Dec 31 19:41 app.txt
+-rw-r--r--@  1 runner  staff  261144 Dec 31 19:41 ayyoub.png
+-rw-r--r--   1 runner  staff   60000 Dec 31 19:38 build.txt
+-rw-r--r--@  1 runner  staff  262709 Dec 31 19:40 hudhaify.png
+-rw-r--r--   1 runner  staff    2884 Dec 31 19:41 log.txt
+-rw-r--r--@  1 runner  staff  260667 Dec 31 19:40 muaiqly.png
+-rw-r--r--@  1 runner  staff  348658 Dec 31 19:41 opts.png
+-rw-r--r--@  1 runner  staff    1072 Dec 31 19:41 player.txt
+-rw-r--r--@  1 runner  staff  885642 Dec 31 19:39 warm.png
