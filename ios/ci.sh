@@ -9,11 +9,9 @@ A="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Bayn.app"; du -sh "$A"; 
 D=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro Max|iPhone 16 Pro Max" | head -1 | grep -oE "[0-9A-F-]{36}"); xcrun simctl list devices available | grep "$D"
 xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b >/dev/null; xcrun simctl install "$D" "$A"
 shot(){ xcrun simctl terminate "$D" app.bayn 2>/dev/null; xcrun simctl launch "$D" app.bayn -hash "$2" -js "$3"; sleep "$4"; xcrun simctl io "$D" screenshot "$O/$1.png"; }
-shot warm home "S.set.alq=3;save();closeSheet()" 25; shot home home "" 9; shot alerts alerts "" 8; shot garden garden "" 7
-xcrun simctl ui "$D" appearance light; shot day home "S.set.mode='day';save();look();go('quran')" 9
-shot rep s-112 "S.set.rec='dussary';AU.play(112,1);setTimeout(()=>{AU.cmd('set');document.querySelector('[data-n=\"3\"]').click();closeSheet()},300)" 7
-xcrun simctl launch "$D" com.apple.Preferences; sleep 40; xcrun simctl io "$D" screenshot "$O/away.png"
-shot after s-108 "S.set.rec='sudais';AU.play(108)" 5; xcrun simctl launch "$D" com.apple.Preferences; sleep 40
+shot warm home "S.set.alq=3;save();closeSheet()" 25
+for r in muaiqly hudhaify ayyoub; do shot $r s-108 "S.set.rec='$r';AU.play(108)" 24; done
+shot opts s-1 "AU.play(1,3);setTimeout(()=>AU.cmd('set'),2500)" 8
 K=$(xcrun simctl get_app_container "$D" app.bayn data); cp "$K/Documents/player.txt" "$O/"
 C=$(xcrun simctl get_app_container "$D" app.bayn group.app.bayn); plutil -p "$C"/Library/Preferences/group.app.bayn.plist | head -c 600
 xcrun simctl spawn "$D" log show --last 6m --style compact --predicate 'process == "Bayn"' 2>/dev/null | grep -iE "error|fail|fault" | grep -viE "nw_|tcp_|boringssl" | tail -40 > "$O/app.txt"

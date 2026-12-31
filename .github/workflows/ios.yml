@@ -1,5 +1,5 @@
 name: ios
-on: {push: {branches: [ios]}}
+on: {push: {branches: [ios], paths: ["ios/**", ".github/workflows/ios.yml"]}}
 permissions: {contents: write}
 concurrency: {group: ios, cancel-in-progress: true}
 jobs:
